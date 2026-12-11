@@ -125,3 +125,25 @@ Quick presets include **Zoom in**, **Zoom out**, **Pan left**, **Pan right**, an
 - Rename projects, overwrite the current saved project, and delete saved entries.
 - Project media stays in local browser storage; nothing is uploaded to a cloud service.
 - Browser storage can be cleared by browser settings; export a final video as a separate backup.
+
+## V10 — Cinematic storytelling
+
+- **Anti-slideshow motion**: new images receive alternating cinematic keyframe paths (push, pull, pan, tilt, diagonal drift) so consecutive clips never move the same way.
+- **Connecting transitions**: each clip is assigned a transition that leads into the next (crossfade, zoom, wipe, light-leak, blur, spin, page-flip, glitch, flip, cube) instead of a single global effect.
+- **Story arrangement**: use **Arrange as a story** in Quick actions to retime clips (shorter open, longer mid/end), apply varied motion, and chain transitions for a complete narrative arc.
+- **Narration-synced captions**: with Whisper word timestamps, captions use a karaoke-style window that highlights the active word in time with the voice-over.
+- **Music + SFX + narration roles**: each audio track can be marked as Narration, Background music, or Sound effect. Filenames containing *voice*, *narrat*, *sfx*, etc. are auto-tagged. Music is automatically ducked under narration during preview and export.
+- **Preview audio mix**: playhead playback now schedules multi-track audio (not only the final export).
+
+## V11 — Favicon, save popup & free voices
+
+- **Favicon**: SVG brand icon at `public/favicon.svg`, linked from `index.html`.
+- **Save confirmation**: after a successful project save, a modal confirms the project name and offers **View projects** or **OK**.
+- **Free voices**: uses the browser Web Speech API. On **Windows + Microsoft Edge**, free **Microsoft neural voices** (same family Clipchamp uses — Aria, Jenny, Guy, Sara, etc.) appear first in the list. Preview the script or generate a voice-over; word timings are applied for karaoke captions. Upload a recorded VO anytime for full control.
+
+## V12 — Confirm delete, new video & AI Edge voices
+
+- **Delete confirmation**: trash icons on images, audio tracks, and saved projects open a confirm popup before removing anything.
+- **Create new video**: header and project bar button clears the current session (saved projects are kept).
+- **AI Microsoft voices**: with the API server running and `edge-tts` installed (`pip install edge-tts`), **Generate voice-over** calls `/api/tts` for free neural voices (Aria, Jenny, Guy, Ava, Andrew, Emma, Brian, …). Audio is added as a **narration** track, word timestamps drive karaoke captions, and optional **Match video length to voice-over** retimes clips to the speech duration.
+- **Browser voices** remain available as a fallback engine.
